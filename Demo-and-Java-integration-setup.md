@@ -15,7 +15,7 @@ From the sibling checkout layout above, run the intended passing demo cases:
 
 ```bash
 cd ptr_demo
-"$PTR_BAZEL" --output_user_root=/tmp/ptr-demo-tests test \
+"$PTR_BAZEL" test \
   //test/rule:lower_vs_upper \
   //test/rule:same_files \
   //test/rule:empty_files \
@@ -35,7 +35,7 @@ For the rules_java checkout itself, `MODULE.bazel` already registers the persist
 
 ```bash
 cd ../rules_java
-"$PTR_BAZEL" --output_user_root=/tmp/ptr-java-tests test \
+"$PTR_BAZEL" test \
   //test/java/bazel/rules/test_runner:FifoConnectionTest \
   //test/java/bazel/rules/test_runner:StartupHandshakeTest \
   --enable_persistent_test_runners=JvmTestRunner \
@@ -73,13 +73,13 @@ Both commands currently reproduce failures. Do not advertise this setup as a wor
 
 ### Actual fork run and observations
 
-We ran all three targets with the unmodified Bazel fork at `9a011a5` and the rules_java working tree now committed as `177154c`, using the temporary NixOS adapter:
+We ran all three targets with the unmodified Bazel fork at `9a011a5` and the rules_java working tree now committed as `177154c`, using the temporary NixOS adapter. The reproduction command below omits the original run's erroneous `--output_user_root` override and retains the existing cache configuration:
 
 ```bash
 cd /home/antonio/src/rules_java
 bash /tmp/rules-java-build-fhs.sh \
   /tmp/rules-java-katre-bazel/bazel-bin/src/bazel-dev \
-  --batch --output_user_root=/tmp/rules-java-fork-tests \
+  --batch \
   test //test/java/bazel/rules/test_runner:FifoConnectionTest \
        //test/java/bazel/rules/test_runner:StartupHandshakeTest \
        //test/java/bazel/rules/test_runner:ShutdownTest \
